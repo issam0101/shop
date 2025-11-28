@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Open Sans', sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #070707;
+    padding: 10px;
+}
+
+.container{
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    height: 90%;
+    max-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container i{
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #fff;
+    transition: .5s;
+}
+
+.container i:nth-child(1){ animation: animate 5s linear infinite;}
+.container i:nth-child(2){ animation: animate 7s linear infinite;}
+.container i:nth-child(3){ animation: animate 11s linear infinite;}
+
+.container:hover i{
+    border: 6px solid var(--clr);
+    filter: drop-shadow(0 0 20px var(--clr));
+}
+
+.login{
+    position: absolute;
+    width: 90%;
+    max-width: 300px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login h2{
+    font-size: 2em;
+    color: #fff;
+    text-align: center;
+}
+
+.login .input-box{
+    position: relative;
+    width: 100%;
+}
+
+.login .input-box input{
+    position: relative;
+    width: 100%;
+    padding: 12px 20px;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 40px;
+    font-size: 1.2em;
+    color: #fff;
+    box-shadow: none;
+    outline: none;
+}
+
+.login .input-box input[type="submit"]{
+    width: 100%;
+    background: linear-gradient(45deg, #0d10d8, #cb0fd1);
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login .input-box input[type="submit"]:hover{
+    transform: scale(1.05);
+}
+
+.login .input-box input::placeholder{
+    color: rgba(255, 255, 255, .75);
+}
+
+.login .links{
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 10px;
+    flex-wrap: wrap;
+}
+
+.login .links a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9em;
+    margin: 5px 0;
+}
+
+/* ====== Animations ====== */
+@keyframes animate{
+    0% { transform: rotate(0deg);}
+    100%{ transform: rotate(360deg);}
+}
+
+@keyframes animate4{
+    0% { transform: rotate(360deg);}
+    100%{ transform: rotate(0deg);}
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 576px){
+    .login h2{
+        font-size: 1.5em;
+    }
+
+    .login .input-box input{
+        padding: 10px 15px;
+        font-size: 1em;
+    }
+
+    .container{
+        height: 80%;
+    }
+}
+
+@media (max-width: 400px){
+    .login h2{
+        font-size: 1.2em;
+    }
+}
